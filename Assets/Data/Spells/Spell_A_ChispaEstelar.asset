@@ -16,3 +16,15 @@ MonoBehaviour:
   displayName: Chispa Estelar
   keyboardKey: 15
   effectColor: {r: 0.62, g: 0.34, b: 1, a: 1}
+  runeReferencePoints:
+  - {x: 0, y: 1}
+  - {x: 0.24, y: 0.28}
+  - {x: 0.95, y: 0.28}
+  - {x: 0.38, y: -0.14}
+  - {x: 0.6, y: -0.9}
+  - {x: 0, y: -0.45}
+  - {x: -0.6, y: -0.9}
+  - {x: -0.38, y: -0.14}
+  - {x: -0.95, y: 0.28}
+  - {x: -0.24, y: 0.28}
+  - {x: 0, y: 1}

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -10,8 +11,10 @@ namespace Wizardoodles.Drawing
         private float minimumPointDistance;
         private Vector3 lastPoint;
         private bool hasPoint;
+        private readonly List<Vector2> points = new List<Vector2>();
 
-        public int PointCount { get; private set; }
+        public int PointCount => points.Count;
+        public IReadOnlyList<Vector2> Points => points;
 
         public void Initialize(Material material, Color color, float width, float pointDistance)
         {
@@ -31,7 +34,7 @@ namespace Wizardoodles.Drawing
             lineRenderer.positionCount = 0;
 
             minimumPointDistance = Mathf.Max(0.001f, pointDistance);
-            PointCount = 0;
+            points.Clear();
             hasPoint = false;
         }
 
@@ -44,7 +47,7 @@ namespace Wizardoodles.Drawing
                 lineRenderer.SetPosition(1, worldPoint);
                 lastPoint = worldPoint;
                 hasPoint = true;
-                PointCount = 1;
+                points.Add(worldPoint);
                 return;
             }
 
@@ -57,7 +60,7 @@ namespace Wizardoodles.Drawing
             lineRenderer.positionCount = nextIndex + 1;
             lineRenderer.SetPosition(nextIndex, worldPoint);
             lastPoint = worldPoint;
-            PointCount++;
+            points.Add(worldPoint);
         }
     }
 }

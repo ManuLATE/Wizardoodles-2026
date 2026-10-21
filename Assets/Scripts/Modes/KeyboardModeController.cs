@@ -17,9 +17,12 @@ namespace Wizardoodles.Modes
         public bool WaitingForAdvance { get; private set; }
         public bool LastAttemptSucceeded { get; private set; }
         public int SuccessCount { get; private set; }
+        public bool IsRunning => hasBegun && isActiveAndEnabled;
         public Key ExpectedKey => spellOrchestrator.CurrentSpell != null
             ? spellOrchestrator.CurrentSpell.KeyboardKey
             : Key.None;
+
+        private bool hasBegun;
 
         private void OnEnable()
         {
@@ -32,8 +35,10 @@ namespace Wizardoodles.Modes
 
         private void Start()
         {
-            spellOrchestrator.Initialize();
-            PresentCurrentSpell();
+            if (!hasBegun)
+            {
+                BeginMode();
+            }
         }
 
         private void OnDisable()
@@ -43,10 +48,32 @@ namespace Wizardoodles.Modes
                 keyboardInput.LetterPressed -= ProcessKey;
                 keyboardInput.AdvancePressed -= AdvanceToNextSpell;
             }
+
+            hasBegun = false;
+        }
+
+        public void BeginMode()
+        {
+            if (hasBegun)
+            {
+                return;
+            }
+
+            hasBegun = true;
+            WaitingForAdvance = false;
+            LastAttemptSucceeded = false;
+            SuccessCount = 0;
+            spellOrchestrator.Initialize();
+            PresentCurrentSpell();
         }
 
         public void ProcessKey(Key pressedKey)
         {
+            if (!IsRunning)
+            {
+                return;
+            }
+
             SpellDefinition spell = spellOrchestrator.CurrentSpell;
             if (spell == null)
             {
@@ -77,7 +104,7 @@ namespace Wizardoodles.Modes
 
         public void AdvanceToNextSpell()
         {
-            if (!WaitingForAdvance)
+            if (!IsRunning || !WaitingForAdvance)
             {
                 return;
             }

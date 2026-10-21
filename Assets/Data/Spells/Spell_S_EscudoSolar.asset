@@ -16,3 +16,12 @@ MonoBehaviour:
   displayName: Escudo Solar
   keyboardKey: 33
   effectColor: {r: 1, g: 0.64, b: 0.16, a: 1}
+  runeReferencePoints:
+  - {x: -0.8, y: 0.85}
+  - {x: 0.8, y: 0.85}
+  - {x: 0.68, y: -0.18}
+  - {x: 0, y: -0.95}
+  - {x: -0.68, y: -0.18}
+  - {x: -0.8, y: 0.85}
+  - {x: 0, y: 0.35}
+  - {x: 0.68, y: -0.18}

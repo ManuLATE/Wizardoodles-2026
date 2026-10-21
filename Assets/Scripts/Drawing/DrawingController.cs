@@ -131,6 +131,34 @@ namespace Wizardoodles.Drawing
             strokes.Clear();
         }
 
+        /// <summary>
+        /// Returns a snapshot of sampled points while preserving stroke boundaries and order.
+        /// Input devices remain responsible only for supplying pointer frames.
+        /// </summary>
+        public IReadOnlyList<IReadOnlyList<Vector2>> CaptureStrokePoints()
+        {
+            List<IReadOnlyList<Vector2>> snapshot =
+                new List<IReadOnlyList<Vector2>>(strokes.Count);
+
+            foreach (DrawingStroke stroke in strokes)
+            {
+                if (stroke == null)
+                {
+                    continue;
+                }
+
+                List<Vector2> strokeCopy = new List<Vector2>(stroke.PointCount);
+                foreach (Vector2 point in stroke.Points)
+                {
+                    strokeCopy.Add(point);
+                }
+
+                snapshot.Add(strokeCopy);
+            }
+
+            return snapshot;
+        }
+
         private bool TryScreenToDrawingPoint(Vector2 screenPosition, out Vector3 worldPoint)
         {
             if (drawingCamera == null || drawingArea == null)

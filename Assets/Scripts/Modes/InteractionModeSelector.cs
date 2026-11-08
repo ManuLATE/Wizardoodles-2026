@@ -29,7 +29,14 @@ namespace Wizardoodles.Modes
 
         private void Awake()
         {
-            ShowSelection();
+            if (GameSessionConfig.TryConsumeMode(out InteractionMode mode))
+            {
+                ApplySelection(mode);
+            }
+            else
+            {
+                ShowSelection();
+            }
         }
 
         private void OnEnable()
@@ -51,18 +58,7 @@ namespace Wizardoodles.Modes
                 return;
             }
 
-            HasSelection = true;
-            SelectedMode = InteractionMode.Keyboard;
-            selectionPanel.SetActive(false);
-            penContent.SetActive(false);
-            penModeRoot.SetActive(false);
-            keyboardContent.SetActive(true);
-            keyboardModeRoot.SetActive(true);
-            titleText.text = "Wizardoodles · Modalidad Teclado";
-            subtitleText.text = "Presiona la letra correcta para activar el hechizo";
-            modeBadgeText.text = "TECLADO";
-            ClearUiSelection();
-            keyboardController.BeginMode();
+            ApplySelection(InteractionMode.Keyboard);
         }
 
         public void SelectPen()
@@ -72,18 +68,37 @@ namespace Wizardoodles.Modes
                 return;
             }
 
+            ApplySelection(InteractionMode.Pen);
+        }
+
+        private void ApplySelection(InteractionMode mode)
+        {
             HasSelection = true;
-            SelectedMode = InteractionMode.Pen;
+            SelectedMode = mode;
+            bool keyboardSelected = mode == InteractionMode.Keyboard;
+
             selectionPanel.SetActive(false);
-            keyboardContent.SetActive(false);
-            keyboardModeRoot.SetActive(false);
-            penContent.SetActive(true);
-            penModeRoot.SetActive(true);
-            titleText.text = "Wizardoodles · Modalidad Lápiz";
-            subtitleText.text = "Observa la runa y dibújala con el puntero";
-            modeBadgeText.text = "LÁPIZ";
+            keyboardContent.SetActive(keyboardSelected);
+            keyboardModeRoot.SetActive(keyboardSelected);
+            penContent.SetActive(!keyboardSelected);
+            penModeRoot.SetActive(!keyboardSelected);
+
+            if (keyboardSelected)
+            {
+                titleText.text = "Wizardoodles · Modalidad Teclado";
+                subtitleText.text = "Presiona la letra correcta para activar el hechizo";
+                modeBadgeText.text = "TECLADO";
+                keyboardController.BeginMode();
+            }
+            else
+            {
+                titleText.text = "Wizardoodles · Modalidad Lápiz";
+                subtitleText.text = "Observa la runa y dibújala con el puntero";
+                modeBadgeText.text = "LÁPIZ";
+                penController.BeginMode();
+            }
+
             ClearUiSelection();
-            penController.BeginMode();
         }
 
         private void ShowSelection()

@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using Wizardoodles.Battle;
 using Wizardoodles.Core;
+using Wizardoodles.UI;
 
 namespace Wizardoodles.Modes
 {
@@ -16,6 +18,8 @@ namespace Wizardoodles.Modes
         [Header("Controllers")]
         [SerializeField] private KeyboardModeController keyboardController;
         [SerializeField] private PenModeController penController;
+        [SerializeField] private BattlePromptView battlePromptView;
+        [SerializeField] private BattleSceneController battleSceneController;
 
         [Header("Selection UI")]
         [SerializeField] private UnityEngine.UI.Button keyboardButton;
@@ -82,6 +86,8 @@ namespace Wizardoodles.Modes
             keyboardModeRoot.SetActive(keyboardSelected);
             penContent.SetActive(!keyboardSelected);
             penModeRoot.SetActive(!keyboardSelected);
+            battlePromptView?.SetMode(mode);
+            battleSceneController?.SetMode(mode);
 
             if (keyboardSelected)
             {
@@ -109,6 +115,7 @@ namespace Wizardoodles.Modes
             penContent.SetActive(false);
             keyboardModeRoot.SetActive(false);
             penModeRoot.SetActive(false);
+            battlePromptView?.HidePrompt();
             titleText.text = "Wizardoodles";
             subtitleText.text = "Elige cómo quieres activar los hechizos";
             modeBadgeText.text = "INICIO";

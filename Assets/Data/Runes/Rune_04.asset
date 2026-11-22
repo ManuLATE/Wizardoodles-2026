@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a55ebe7b567fee47872c3b946c17fb9, type: 3}
+  m_Name: Rune_04
+  m_EditorClassIdentifier: Assembly-CSharp::Wizardoodles.Runes.RuneDefinition
+  runeId: runa-04
+  displayName: Runa 4
+  referenceSprite: {fileID: -5994851441153593825, guid: 4736278b90b52fe4cba15873d153a686, type: 3}
+  effectSpell: {fileID: 11400000, guid: fba2e57b5b989b942aaa2c8eb83be95d, type: 2}
+  acceptanceThreshold: 0.75
+  requiresManualCalibration: 1
+  templateNotes: "Recorrido provisional: los cruces internos admiten varios \xF3rdenes posibles."
+  referenceStrokes:
+  - points:
+    - {x: -0.8, y: 0.78}
+    - {x: -0.8, y: 0.46799996}
+    - {x: -0.8, y: 0.15599999}
+    - {x: -0.8, y: -0.15600003}
+    - {x: -0.8, y: -0.468}
+    - {x: -0.8, y: -0.78}
+    - {x: -0.708, y: -0.588}
+    - {x: -0.616, y: -0.39599997}
+    - {x: -0.524, y: -0.20399997}
+    - {x: -0.432, y: -0.011999977}
+    - {x: -0.34, y: 0.18}
+    - {x: -0.272, y: 0.040000007}
+    - {x: -0.204, y: -0.099999994}
+    - {x: -0.13599999, y: -0.24000001}
+    - {x: -0.067999996, y: -0.38}
+    - {x: 0, y: -0.52}
+    - {x: 0.068, y: -0.38}
+    - {x: 0.136, y: -0.23999998}
+    - {x: 0.20400001, y: -0.09999997}
+    - {x: 0.272, y: 0.040000018}
+    - {x: 0.34, y: 0.18}
+    - {x: 0.432, y: -0.011999992}
+    - {x: 0.524, y: -0.204}
+    - {x: 0.616, y: -0.396}
+    - {x: 0.708, y: -0.588}
+    - {x: 0.8, y: -0.78}
+    - {x: 0.8, y: -0.46799996}
+    - {x: 0.8, y: -0.15599999}
+    - {x: 0.8, y: 0.15600003}
+    - {x: 0.8, y: 0.468}
+    - {x: 0.8, y: 0.78}
+    - {x: 0.708, y: 0.59199995}
+    - {x: 0.616, y: 0.40399998}
+    - {x: 0.524, y: 0.21599996}
+    - {x: 0.432, y: 0.027999986}
+    - {x: 0.34, y: -0.16}
+    - {x: 0.272, y: -0.023999998}
+    - {x: 0.204, y: 0.111999996}
+    - {x: 0.13599999, y: 0.24800001}
+    - {x: 0.067999996, y: 0.384}
+    - {x: 0, y: 0.52}
+    - {x: -0.068, y: 0.38399997}
+    - {x: -0.136, y: 0.24799998}
+    - {x: -0.20400001, y: 0.11199998}
+    - {x: -0.272, y: -0.02400001}
+    - {x: -0.34, y: -0.16}
+    - {x: -0.432, y: 0.028}
+    - {x: -0.524, y: 0.21599999}
+    - {x: -0.616, y: 0.404}
+    - {x: -0.708, y: 0.592}
+    - {x: -0.8, y: 0.78}

@@ -1,5 +1,5 @@
 using UnityEngine;
-using Wizardoodles.Spells;
+using Wizardoodles.Runes;
 
 namespace Wizardoodles.UI
 {
@@ -21,16 +21,16 @@ namespace Wizardoodles.UI
         public int RenderedRunePointCount => referenceLine != null ? referenceLine.positionCount : 0;
         public bool ShowingRecognitionSuccess { get; private set; }
 
-        public void ShowSpell(SpellDefinition spell)
+        public void ShowRune(RuneDefinition rune)
         {
-            spellNameText.text = spell.DisplayName;
+            spellNameText.text = rune.DisplayName;
             feedbackText.text = "Reproduce la runa en el área de dibujo";
             validationNoticeText.text =
                 "Reconocimiento geométrico con umbral provisional sujeto a calibración";
             checkButtonText.text = "Comprobar";
             feedbackPanel.color = NeutralColor;
             ShowingRecognitionSuccess = false;
-            RenderRune(spell);
+            RenderRune(rune);
         }
 
         public void ShowRejected(string message)
@@ -42,9 +42,12 @@ namespace Wizardoodles.UI
             ShowingRecognitionSuccess = false;
         }
 
-        public void ShowRecognized(SpellDefinition spell, string detail)
+        public void ShowRecognized(RuneDefinition rune, string detail)
         {
-            feedbackText.text = $"¡Hechizo activado: {spell.DisplayName}!";
+            string spellName = rune.EffectSpell != null
+                ? rune.EffectSpell.DisplayName
+                : rune.DisplayName;
+            feedbackText.text = $"¡Hechizo activado: {spellName}!";
             validationNoticeText.text = detail;
             checkButtonText.text = "Siguiente runa";
             feedbackPanel.color = SuccessColor;
@@ -60,21 +63,25 @@ namespace Wizardoodles.UI
             ShowingRecognitionSuccess = false;
         }
 
-        private void RenderRune(SpellDefinition spell)
+        private void RenderRune(RuneDefinition rune)
         {
             if (referenceLine == null)
             {
                 return;
             }
 
-            int count = spell.RuneReferencePoints.Count;
+            var points = rune.GetRuneStroke(0);
+            int count = points.Count;
             referenceLine.positionCount = count;
-            referenceLine.startColor = spell.EffectColor;
-            referenceLine.endColor = spell.EffectColor;
+            Color effectColor = rune.EffectSpell != null
+                ? rune.EffectSpell.EffectColor
+                : Color.magenta;
+            referenceLine.startColor = effectColor;
+            referenceLine.endColor = effectColor;
 
             for (int index = 0; index < count; index++)
             {
-                Vector2 point = spell.RuneReferencePoints[index] * runeScale;
+                Vector2 point = points[index] * runeScale;
                 referenceLine.SetPosition(index, new Vector3(point.x, point.y, -0.1f));
             }
         }

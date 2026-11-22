@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Wizardoodles.Runes;
 
 namespace Wizardoodles.Spells
 {
@@ -14,7 +15,7 @@ namespace Wizardoodles.Spells
     }
 
     [CreateAssetMenu(fileName = "Spell", menuName = "Wizardoodles/Spell Definition")]
-    public sealed class SpellDefinition : ScriptableObject
+    public sealed class SpellDefinition : ScriptableObject, IRuneTemplate
     {
         [SerializeField] private string spellId;
         [SerializeField] private string displayName;
@@ -25,6 +26,7 @@ namespace Wizardoodles.Spells
             Array.Empty<RuneStrokeTemplate>();
 
         public string SpellId => spellId;
+        public string RuneId => spellId;
         public string DisplayName => displayName;
         public Key KeyboardKey => keyboardKey;
         public Color EffectColor => effectColor;

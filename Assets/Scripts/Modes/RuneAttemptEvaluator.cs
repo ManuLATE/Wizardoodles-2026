@@ -1,5 +1,5 @@
 using Wizardoodles.Drawing;
-using Wizardoodles.Spells;
+using Wizardoodles.Runes;
 
 namespace Wizardoodles.Modes
 {
@@ -30,6 +30,6 @@ namespace Wizardoodles.Modes
     {
         public abstract RuneEvaluationResult Evaluate(
             DrawingController drawingController,
-            SpellDefinition expectedSpell);
+            RuneDefinition expectedRune);
     }
 }

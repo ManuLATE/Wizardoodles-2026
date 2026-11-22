@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8bfe474a86b9cb418d63e2fab375292, type: 3}
+  m_Name: RuneCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::Wizardoodles.Runes.RuneCatalog
+  runes:
+  - {fileID: 11400000, guid: df221522b20f3964fa8028ed4b5f0e15, type: 2}
+  - {fileID: 11400000, guid: b8689dd5a4e51724789635afa2e044bd, type: 2}
+  - {fileID: 11400000, guid: ed935007ec03fba4eb02b93ae1ed99c4, type: 2}
+  - {fileID: 11400000, guid: 5611790fd3d03d94186a911ac052f8fc, type: 2}
+  - {fileID: 11400000, guid: af09e742821e36c498043ba8232f2323, type: 2}
+  - {fileID: 11400000, guid: b5800cd1d05efc94590b45a3f73c6608, type: 2}
+  - {fileID: 11400000, guid: 10fee9c9b35d1a6479387dbcf260dc37, type: 2}
+  - {fileID: 11400000, guid: d447c83a32327634395202d1b51cbd42, type: 2}

@@ -63,7 +63,7 @@ namespace Wizardoodles.Modes
             WaitingForAdvance = false;
             LastAttemptSucceeded = false;
             SuccessCount = 0;
-            spellOrchestrator.Initialize();
+            spellOrchestrator.Initialize(InteractionMode.Keyboard);
             PresentCurrentSpell();
         }
 
@@ -88,7 +88,10 @@ namespace Wizardoodles.Modes
 
             bool success = pressedKey == spell.KeyboardKey;
             LastAttemptSucceeded = success;
-            spellOrchestrator.ResolveAttempt(success);
+            if (!spellOrchestrator.ResolveAttempt(success))
+            {
+                return;
+            }
 
             if (success)
             {

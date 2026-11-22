@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Wizardoodles.Runes;
 using Wizardoodles.Spells;
 
 namespace Wizardoodles.Modes
@@ -22,8 +23,24 @@ namespace Wizardoodles.Modes
             SpellDefinition expectedSpell,
             RuneRecognitionSettings settings)
         {
+            return EvaluateTemplate(attempt, expectedSpell, settings);
+        }
+
+        public static RuneEvaluationResult Evaluate(
+            IReadOnlyList<IReadOnlyList<Vector2>> attempt,
+            RuneDefinition expectedRune,
+            RuneRecognitionSettings settings)
+        {
+            return EvaluateTemplate(attempt, expectedRune, settings);
+        }
+
+        private static RuneEvaluationResult EvaluateTemplate(
+            IReadOnlyList<IReadOnlyList<Vector2>> attempt,
+            IRuneTemplate expectedRune,
+            RuneRecognitionSettings settings)
+        {
             float threshold = settings.AcceptanceThreshold;
-            if (expectedSpell == null || expectedSpell.RuneStrokeCount == 0)
+            if (expectedRune == null || expectedRune.RuneStrokeCount == 0)
             {
                 return Result(false, 0f, threshold,
                     "La runa esperada no tiene una plantilla válida.");
@@ -35,15 +52,15 @@ namespace Wizardoodles.Modes
                     "Dibuja la runa antes de comprobar.");
             }
 
-            if (attempt.Count != expectedSpell.RuneStrokeCount)
+            if (attempt.Count != expectedRune.RuneStrokeCount)
             {
                 return Result(false, 0f, threshold,
-                    $"Esta runa requiere {expectedSpell.RuneStrokeCount} trazo(s) en orden; " +
+                    $"Esta runa requiere {expectedRune.RuneStrokeCount} trazo(s) en orden; " +
                     $"se detectaron {attempt.Count}.");
             }
 
             List<List<Vector2>> candidate = CleanAttempt(attempt);
-            List<List<Vector2>> template = CopyTemplate(expectedSpell);
+            List<List<Vector2>> template = CopyTemplate(expectedRune);
             if (!AllStrokesUsable(candidate))
             {
                 return Result(false, 0f, threshold,
@@ -170,12 +187,12 @@ namespace Wizardoodles.Modes
             return cleaned;
         }
 
-        private static List<List<Vector2>> CopyTemplate(SpellDefinition spell)
+        private static List<List<Vector2>> CopyTemplate(IRuneTemplate rune)
         {
-            List<List<Vector2>> strokes = new List<List<Vector2>>(spell.RuneStrokeCount);
-            for (int index = 0; index < spell.RuneStrokeCount; index++)
+            List<List<Vector2>> strokes = new List<List<Vector2>>(rune.RuneStrokeCount);
+            for (int index = 0; index < rune.RuneStrokeCount; index++)
             {
-                strokes.Add(RemoveConsecutiveDuplicates(spell.GetRuneStroke(index)));
+                strokes.Add(RemoveConsecutiveDuplicates(rune.GetRuneStroke(index)));
             }
 
             return strokes;

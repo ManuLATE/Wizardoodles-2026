@@ -2107,6 +2107,8 @@ GameObject:
   m_Component:
   - component: {fileID: 461095617}
   - component: {fileID: 461095616}
+  - component: {fileID: 461095619}
+  - component: {fileID: 461095618}
   m_Layer: 0
   m_Name: Battle Presentation
   m_TagString: Untagged
@@ -2158,6 +2160,47 @@ Transform:
   - {fileID: 2100602974}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &461095618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 461095615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abd6d0d73777ad54aacf583226839c0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wizardoodles.Battle.EnemyVisualController
+  battleSceneController: {fileID: 461095616}
+  enemyHealthController: {fileID: 461095619}
+  enemyRenderer: {fileID: 2100602973}
+  enemyAnimator: {fileID: 2100602975}
+  animationProfiles:
+  - enemySprite: {fileID: 21300000, guid: dae7998b63aa4dc4fa83ea29f22d6110, type: 3}
+    animatorController: {fileID: 9100000, guid: 198373c71811c374580e5ff826d1132b, type: 2}
+    defeatTrigger: Defeat
+  - enemySprite: {fileID: 21300000, guid: 0c4464ae3bfff914099e939583f42f69, type: 3}
+    animatorController: {fileID: 9100000, guid: 853d950212608174aada5c2c565570d6, type: 2}
+    defeatTrigger: Defeat
+  - enemySprite: {fileID: 21300000, guid: debb1045dc582ee47a3e75fbc9838bfa, type: 3}
+    animatorController: {fileID: 9100000, guid: 23e1498459426e749928df85bfb32a55, type: 2}
+    defeatTrigger: Defeat
+--- !u!114 &461095619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 461095615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6418ce9f1f52bb54aaa5b5ddba736d38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wizardoodles.Battle.EnemyHealthController
+  maximumHealth: 3
+  spellOrchestrator: {fileID: 1800733008}
+  battleSceneController: {fileID: 461095616}
 --- !u!1 &464498908
 GameObject:
   m_ObjectHideFlags: 0
@@ -2192,6 +2235,7 @@ RectTransform:
   - {fileID: 723050864}
   - {fileID: 1922852724}
   - {fileID: 967346460}
+  - {fileID: 651907229}
   m_Father: {fileID: 1722942180}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -2253,6 +2297,7 @@ MonoBehaviour:
   promptRoot: {fileID: 464498908}
   letterText: {fileID: 1922852725}
   runeGraphic: {fileID: 967346461}
+  runeImage: {fileID: 651907230}
   spellNameText: {fileID: 723050865}
   letterColor: {r: 0.19, g: 0.09, b: 0.04, a: 1}
 --- !u!114 &481584961
@@ -2947,6 +2992,81 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 648666448}
+  m_CullTransparentMesh: 1
+--- !u!1 &651907228
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 651907229}
+  - component: {fileID: 651907231}
+  - component: {fileID: 651907230}
+  m_Layer: 0
+  m_Name: Rune Sprite
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &651907229
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 651907228}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 464498909}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -36}
+  m_SizeDelta: {x: 190, y: 165}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &651907230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 651907228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &651907231
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 651907228}
   m_CullTransparentMesh: 1
 --- !u!1 &699540220
 GameObject:
@@ -5633,6 +5753,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: fba2e57b5b989b942aaa2c8eb83be95d, type: 2}
   - {fileID: 11400000, guid: ad92b58b5fc1ddd42a62e7aaf8172529, type: 2}
   - {fileID: 11400000, guid: 17ba9276178d8884d9f2738a57b84033, type: 2}
+  runeCatalog: {fileID: 11400000, guid: 27410854d02bf2b44b32a2a156aba016, type: 2}
 --- !u!114 &1800733009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6792,6 +6913,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2100602974}
   - component: {fileID: 2100602973}
+  - component: {fileID: 2100602975}
   m_Layer: 0
   m_Name: Selected Enemy
   m_TagString: Untagged
@@ -6874,6 +6996,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 461095617}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &2100602975
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100602972}
+  m_Enabled: 0
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

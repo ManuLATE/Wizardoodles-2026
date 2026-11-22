@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a55ebe7b567fee47872c3b946c17fb9, type: 3}
+  m_Name: Rune_06
+  m_EditorClassIdentifier: Assembly-CSharp::Wizardoodles.Runes.RuneDefinition
+  runeId: runa-06
+  displayName: Runa 6
+  referenceSprite: {fileID: -7440906579572863300, guid: 4d58492ea19e65249948fb3d66a2db3b, type: 3}
+  effectSpell: {fileID: 11400000, guid: 17ba9276178d8884d9f2738a57b84033, type: 2}
+  acceptanceThreshold: 0.73
+  requiresManualCalibration: 1
+  templateNotes: 'Recorrido provisional: el orden exacto de los bucles no se deduce del PNG.'
+  referenceStrokes:
+  - points:
+    - {x: -0.9, y: -0.35}
+    - {x: -0.81, y: -0.25}
+    - {x: -0.72, y: -0.15}
+    - {x: -0.70000005, y: -0.025000002}
+    - {x: -0.68, y: 0.1}
+    - {x: -0.73, y: 0.175}
+    - {x: -0.78, y: 0.25}
+    - {x: -0.83, y: 0.15}
+    - {x: -0.88, y: 0.05}
+    - {x: -0.85, y: -0.1}
+    - {x: -0.82, y: -0.25}
+    - {x: -0.71000004, y: -0.315}
+    - {x: -0.6, y: -0.38}
+    - {x: -0.47500002, y: -0.365}
+    - {x: -0.35, y: -0.35}
+    - {x: -0.3, y: -0.225}
+    - {x: -0.25, y: -0.1}
+    - {x: -0.265, y: 0.175}
+    - {x: -0.28, y: 0.45}
+    - {x: -0.35, y: 0.54999995}
+    - {x: -0.42, y: 0.65}
+    - {x: -0.46999997, y: 0.525}
+    - {x: -0.52, y: 0.4}
+    - {x: -0.5, y: 0.2}
+    - {x: -0.48, y: 0}
+    - {x: -0.39, y: -0.15}
+    - {x: -0.3, y: -0.3}
+    - {x: -0.15, y: -0.34}
+    - {x: 0, y: -0.38}
+    - {x: 0.06, y: -0.29}
+    - {x: 0.12, y: -0.2}
+    - {x: 0.135, y: -0.075}
+    - {x: 0.15, y: 0.05}
+    - {x: 0.1, y: 0.125}
+    - {x: 0.05, y: 0.2}
+    - {x: 0, y: 0.125}
+    - {x: -0.05, y: 0.05}
+    - {x: -0.025, y: -0.075}
+    - {x: 0, y: -0.2}
+    - {x: 0.1, y: -0.275}
+    - {x: 0.2, y: -0.35}
+    - {x: 0.31, y: -0.325}
+    - {x: 0.42, y: -0.3}
+    - {x: 0.45999998, y: -0.15}
+    - {x: 0.5, y: 0}
+    - {x: 0.49, y: 0.25}
+    - {x: 0.48, y: 0.5}
+    - {x: 0.415, y: 0.56}
+    - {x: 0.35, y: 0.62}
+    - {x: 0.3, y: 0.485}
+    - {x: 0.25, y: 0.35}
+    - {x: 0.265, y: 0.14999999}
+    - {x: 0.28, y: -0.05}
+    - {x: 0.365, y: -0.185}
+    - {x: 0.45, y: -0.32}
+    - {x: 0.575, y: -0.35}
+    - {x: 0.7, y: -0.38}
+    - {x: 0.76, y: -0.28}
+    - {x: 0.82, y: -0.18}
+    - {x: 0.82, y: -0.050000004}
+    - {x: 0.82, y: 0.08}
+    - {x: 0.77, y: 0.13}
+    - {x: 0.72, y: 0.18}
+    - {x: 0.68, y: 0.115}
+    - {x: 0.64, y: 0.05}
+    - {x: 0.65999997, y: -0.075}
+    - {x: 0.68, y: -0.2}
+    - {x: 0.78, y: -0.275}
+    - {x: 0.88, y: -0.35}

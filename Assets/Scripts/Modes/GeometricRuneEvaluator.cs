@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Wizardoodles.Drawing;
+using Wizardoodles.Runes;
 using Wizardoodles.Spells;
 
 namespace Wizardoodles.Modes
@@ -25,21 +26,40 @@ namespace Wizardoodles.Modes
 
         public override RuneEvaluationResult Evaluate(
             DrawingController drawingController,
-            SpellDefinition expectedSpell)
+            RuneDefinition expectedRune)
         {
             IReadOnlyList<IReadOnlyList<Vector2>> strokes =
                 drawingController != null
                     ? drawingController.CaptureStrokePoints()
                     : null;
-            return EvaluateStrokes(strokes, expectedSpell);
+            return EvaluateStrokes(strokes, expectedRune);
         }
 
         public RuneEvaluationResult EvaluateStrokes(
             IReadOnlyList<IReadOnlyList<Vector2>> strokes,
+            RuneDefinition expectedRune)
+        {
+            float threshold = expectedRune != null
+                ? expectedRune.AcceptanceThreshold
+                : acceptanceThreshold;
+            RuneRecognitionSettings settings = CreateSettings(threshold);
+            LastResult = GeometricRuneRecognizer.Evaluate(strokes, expectedRune, settings);
+            return LastResult;
+        }
+
+        public RuneEvaluationResult EvaluateLegacySpell(
+            IReadOnlyList<IReadOnlyList<Vector2>> strokes,
             SpellDefinition expectedSpell)
         {
+            RuneRecognitionSettings settings = CreateSettings(acceptanceThreshold);
+            LastResult = GeometricRuneRecognizer.Evaluate(strokes, expectedSpell, settings);
+            return LastResult;
+        }
+
+        private RuneRecognitionSettings CreateSettings(float threshold)
+        {
             RuneRecognitionSettings settings = new RuneRecognitionSettings(
-                acceptanceThreshold,
+                threshold,
                 samplesPerStroke,
                 minimumDrawingSize,
                 minimumPathLength,
@@ -47,8 +67,7 @@ namespace Wizardoodles.Modes
                 templateClosureGap,
                 maximumCandidateClosureGap,
                 allowReversedStrokeDirection);
-            LastResult = GeometricRuneRecognizer.Evaluate(strokes, expectedSpell, settings);
-            return LastResult;
+            return settings;
         }
     }
 }

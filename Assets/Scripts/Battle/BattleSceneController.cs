@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Wizardoodles.Core;
 
@@ -24,12 +25,15 @@ namespace Wizardoodles.Battle
         private Vector2 activeEnemyWorldPosition;
         private bool hasModePlacement;
 
+        public event Action<Sprite, int> EnemyChanged;
+
         public int SelectedBackgroundIndex { get; private set; } = -1;
         public int SelectedEnemyIndex { get; private set; } = -1;
         public Sprite SelectedBackground => backgroundRenderer != null
             ? backgroundRenderer.sprite
             : null;
         public Sprite SelectedEnemy => enemyRenderer != null ? enemyRenderer.sprite : null;
+        public SpriteRenderer EnemyRenderer => enemyRenderer;
 
         private void Awake()
         {
@@ -58,8 +62,8 @@ namespace Wizardoodles.Battle
                 return;
             }
 
-            int backgroundIndex = Random.Range(0, backgrounds.Length);
-            int enemyIndex = Random.Range(0, enemies.Length);
+            int backgroundIndex = UnityEngine.Random.Range(0, backgrounds.Length);
+            int enemyIndex = UnityEngine.Random.Range(0, enemies.Length);
             SelectCombination(backgroundIndex, enemyIndex);
         }
 
@@ -78,6 +82,12 @@ namespace Wizardoodles.Battle
             backgroundRenderer.sprite = backgrounds[backgroundIndex];
             enemyRenderer.sprite = enemies[enemyIndex];
             FitBackgroundToCamera();
+            FitEnemy();
+            EnemyChanged?.Invoke(enemyRenderer.sprite, enemyIndex);
+        }
+
+        public void RefreshEnemyFit()
+        {
             FitEnemy();
         }
 
@@ -114,8 +124,17 @@ namespace Wizardoodles.Battle
             float uniformScale = activeEnemyWorldHeight / spriteHeight;
             enemyRenderer.transform.localScale =
                 new Vector3(uniformScale, uniformScale, 1f);
+
+            // Keep the visual centre anchored even when an animation uses a
+            // bottom-centre pivot. This lets clips with different canvas sizes
+            // share the same on-screen placement without a visible jump.
+            Vector3 scaledBoundsCenter =
+                enemyRenderer.sprite.bounds.center * uniformScale;
             enemyRenderer.transform.position =
-                new Vector3(activeEnemyWorldPosition.x, activeEnemyWorldPosition.y, 0f);
+                new Vector3(
+                    activeEnemyWorldPosition.x - scaledBoundsCenter.x,
+                    activeEnemyWorldPosition.y - scaledBoundsCenter.y,
+                    0f);
         }
 
         private void ApplyEnemyPlacement(InteractionMode mode)

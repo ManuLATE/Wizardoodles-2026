@@ -1,5 +1,6 @@
 using UnityEngine;
 using Wizardoodles.Core;
+using Wizardoodles.Runes;
 using Wizardoodles.Spells;
 
 namespace Wizardoodles.UI
@@ -10,6 +11,7 @@ namespace Wizardoodles.UI
         [SerializeField] private GameObject promptRoot;
         [SerializeField] private UnityEngine.UI.Text letterText;
         [SerializeField] private RuneGraphic runeGraphic;
+        [SerializeField] private UnityEngine.UI.Image runeImage;
         [SerializeField] private UnityEngine.UI.Text spellNameText;
         [SerializeField] private Color letterColor = new Color(0.19f, 0.09f, 0.04f, 1f);
 
@@ -19,10 +21,12 @@ namespace Wizardoodles.UI
         public bool IsShowingLetter => hasMode && mode == InteractionMode.Keyboard &&
                                        letterText != null && letterText.gameObject.activeSelf;
         public bool IsShowingRune => hasMode && mode == InteractionMode.Pen &&
-                                     runeGraphic != null && runeGraphic.gameObject.activeSelf;
+                                     runeImage != null && runeImage.gameObject.activeSelf;
         public string DisplayedLetter => letterText != null ? letterText.text : string.Empty;
-        public int RenderedRuneStrokeCount => runeGraphic != null
-            ? runeGraphic.RenderedStrokeCount
+        public string DisplayedRuneId { get; private set; } = string.Empty;
+        public int RenderedRuneStrokeCount => IsShowingRune &&
+                                              spellOrchestrator?.CurrentRune != null
+            ? spellOrchestrator.CurrentRune.RuneStrokeCount
             : 0;
 
         private void OnEnable()
@@ -30,6 +34,17 @@ namespace Wizardoodles.UI
             if (spellOrchestrator != null)
             {
                 spellOrchestrator.SpellChanged += HandleSpellChanged;
+                spellOrchestrator.RuneChanged += HandleRuneChanged;
+
+                if (hasMode && mode == InteractionMode.Pen &&
+                    spellOrchestrator.CurrentRune != null)
+                {
+                    HandleRuneChanged(spellOrchestrator.CurrentRune);
+                }
+                else if (hasMode && spellOrchestrator.CurrentSpell != null)
+                {
+                    HandleSpellChanged(spellOrchestrator.CurrentSpell);
+                }
             }
         }
 
@@ -38,6 +53,7 @@ namespace Wizardoodles.UI
             if (spellOrchestrator != null)
             {
                 spellOrchestrator.SpellChanged -= HandleSpellChanged;
+                spellOrchestrator.RuneChanged -= HandleRuneChanged;
             }
         }
 
@@ -47,7 +63,12 @@ namespace Wizardoodles.UI
             hasMode = true;
             promptRoot?.SetActive(true);
 
-            if (spellOrchestrator != null && spellOrchestrator.CurrentSpell != null)
+            if (selectedMode == InteractionMode.Pen &&
+                spellOrchestrator != null && spellOrchestrator.CurrentRune != null)
+            {
+                HandleRuneChanged(spellOrchestrator.CurrentRune);
+            }
+            else if (spellOrchestrator != null && spellOrchestrator.CurrentSpell != null)
             {
                 HandleSpellChanged(spellOrchestrator.CurrentSpell);
             }
@@ -56,35 +77,74 @@ namespace Wizardoodles.UI
         public void HidePrompt()
         {
             hasMode = false;
+            DisplayedRuneId = string.Empty;
             promptRoot?.SetActive(false);
         }
 
         private void HandleSpellChanged(SpellDefinition spell)
         {
-            if (!hasMode || spell == null)
+            if (!hasMode || spell == null || mode != InteractionMode.Keyboard)
             {
                 return;
             }
 
-            bool keyboardMode = mode == InteractionMode.Keyboard;
             if (letterText != null)
             {
-                letterText.gameObject.SetActive(keyboardMode);
-                letterText.text = keyboardMode
-                    ? spell.KeyboardKey.ToString().ToUpperInvariant()
-                    : string.Empty;
+                letterText.gameObject.SetActive(true);
+                letterText.text = spell.KeyboardKey.ToString().ToUpperInvariant();
                 letterText.color = letterColor;
             }
 
             if (runeGraphic != null)
             {
-                runeGraphic.gameObject.SetActive(!keyboardMode);
-                runeGraphic.SetSpell(keyboardMode ? null : spell);
+                runeGraphic.gameObject.SetActive(false);
+                runeGraphic.SetSpell(null);
             }
 
+            if (runeImage != null)
+            {
+                runeImage.gameObject.SetActive(false);
+                runeImage.sprite = null;
+            }
+
+            DisplayedRuneId = string.Empty;
             if (spellNameText != null)
             {
                 spellNameText.text = spell.DisplayName;
+            }
+        }
+
+        private void HandleRuneChanged(RuneDefinition rune)
+        {
+            if (!hasMode || rune == null || mode != InteractionMode.Pen)
+            {
+                return;
+            }
+
+            if (letterText != null)
+            {
+                letterText.gameObject.SetActive(false);
+                letterText.text = string.Empty;
+            }
+
+            if (runeGraphic != null)
+            {
+                runeGraphic.gameObject.SetActive(false);
+                runeGraphic.SetSpell(null);
+            }
+
+            if (runeImage != null)
+            {
+                runeImage.gameObject.SetActive(true);
+                runeImage.sprite = rune.ReferenceSprite;
+                runeImage.color = Color.white;
+                runeImage.preserveAspect = true;
+            }
+
+            DisplayedRuneId = rune.RuneId;
+            if (spellNameText != null)
+            {
+                spellNameText.text = rune.DisplayName;
             }
         }
     }

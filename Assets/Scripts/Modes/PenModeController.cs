@@ -1,6 +1,7 @@
 using UnityEngine;
 using Wizardoodles.Core;
 using Wizardoodles.Drawing;
+using Wizardoodles.Runes;
 using Wizardoodles.Spells;
 using Wizardoodles.UI;
 
@@ -71,7 +72,7 @@ namespace Wizardoodles.Modes
             LastAttemptAccepted = false;
             SuccessCount = 0;
             drawingController.ClearDrawing();
-            spellOrchestrator.Initialize();
+            spellOrchestrator.Initialize(InteractionMode.Pen);
             PresentCurrentSpell();
         }
 
@@ -88,21 +89,24 @@ namespace Wizardoodles.Modes
                 return;
             }
 
-            SpellDefinition spell = spellOrchestrator.CurrentSpell;
-            if (spell == null || runeEvaluator == null)
+            RuneDefinition rune = spellOrchestrator.CurrentRune;
+            if (rune == null || runeEvaluator == null)
             {
                 return;
             }
 
-            RuneEvaluationResult result = runeEvaluator.Evaluate(drawingController, spell);
+            RuneEvaluationResult result = runeEvaluator.Evaluate(drawingController, rune);
             LastAttemptAccepted = result.Accepted;
-            spellOrchestrator.ResolveAttempt(result.Accepted);
+            if (!spellOrchestrator.ResolveAttempt(result.Accepted))
+            {
+                return;
+            }
 
             if (result.Accepted)
             {
                 WaitingForAdvance = true;
                 SuccessCount++;
-                view.ShowRecognized(spell, result.Message);
+                view.ShowRecognized(rune, result.Message);
             }
             else
             {
@@ -134,10 +138,10 @@ namespace Wizardoodles.Modes
 
         private void PresentCurrentSpell()
         {
-            SpellDefinition spell = spellOrchestrator.CurrentSpell;
-            if (spell != null)
+            RuneDefinition rune = spellOrchestrator.CurrentRune;
+            if (rune != null)
             {
-                view.ShowSpell(spell);
+                view.ShowRune(rune);
             }
         }
     }

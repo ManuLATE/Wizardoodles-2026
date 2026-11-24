@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Runa 3
   referenceSprite: {fileID: -2499279237446049162, guid: d19ecec61e3ed284897a986c12419f3d, type: 3}
   effectSpell: {fileID: 11400000, guid: 17ba9276178d8884d9f2738a57b84033, type: 2}
-  acceptanceThreshold: 0.77
+  acceptanceThreshold: 0.7
   requiresManualCalibration: 0
   templateNotes: Onda continua de tres arcos; validar tolerancia con pruebas piloto.
   referenceStrokes:

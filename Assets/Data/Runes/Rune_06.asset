@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Runa 6
   referenceSprite: {fileID: -7440906579572863300, guid: 4d58492ea19e65249948fb3d66a2db3b, type: 3}
   effectSpell: {fileID: 11400000, guid: 17ba9276178d8884d9f2738a57b84033, type: 2}
-  acceptanceThreshold: 0.73
+  acceptanceThreshold: 0.68
   requiresManualCalibration: 1
   templateNotes: 'Recorrido provisional: el orden exacto de los bucles no se deduce del PNG.'
   referenceStrokes:

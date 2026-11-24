@@ -1,28 +1,45 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace Wizardoodles.Drawing
 {
+    [DefaultExecutionOrder(-100)]
     public sealed class DrawingController : MonoBehaviour
     {
         [Header("Input")]
         [SerializeField] private DrawingInputSource inputSource;
         [SerializeField] private Camera drawingCamera;
 
-        [Header("Drawing Area")]
+        [Header("Capture Area")]
+        [SerializeField] private bool captureAnywhereOnScreen;
         [SerializeField] private Collider2D drawingArea;
+        [SerializeField] private RectTransform[] blockedUiRegions =
+            Array.Empty<RectTransform>();
+
+        [Header("Stroke Storage and Preview")]
         [SerializeField] private Transform strokesRoot;
+        [SerializeField] private DrawingPreviewRenderer previewRenderer;
 
         [Header("Stroke Appearance")]
         [SerializeField] private Material strokeMaterial;
-        [SerializeField] private Color strokeColor = new Color(0.36f, 0.23f, 0.54f, 1f);
+        [SerializeField] private Color strokeColor =
+            new Color(0.36f, 0.23f, 0.54f, 1f);
         [SerializeField, Min(0.01f)] private float strokeWidth = 0.14f;
         [SerializeField, Min(0.001f)] private float minimumPointDistance = 0.035f;
 
         private readonly List<DrawingStroke> strokes = new List<DrawingStroke>();
+        private readonly List<RaycastResult> uiRaycastResults = new List<RaycastResult>();
         private DrawingStroke activeStroke;
 
+        public event Action StrokeCompleted;
+
         public int StrokeCount => strokes.Count;
+        public bool IsDrawing => activeStroke != null;
+        public bool CaptureAnywhereOnScreen => captureAnywhereOnScreen;
+        public DrawingPreviewRenderer PreviewRenderer => previewRenderer;
 
         public int TotalPointCount
         {
@@ -50,40 +67,53 @@ namespace Wizardoodles.Drawing
 
             if (frame.PressedThisFrame)
             {
-                if (TryScreenToDrawingPoint(frame.ScreenPosition, out Vector3 worldPoint))
-                {
-                    BeginStrokeAtWorld(worldPoint);
-                }
+                BeginStrokeAtScreen(frame.ScreenPosition);
             }
 
             if (frame.IsPressed && activeStroke != null)
             {
-                if (TryScreenToDrawingPoint(frame.ScreenPosition, out Vector3 worldPoint))
-                {
-                    AddPointAtWorld(worldPoint);
-                }
-                else
-                {
-                    EndStroke();
-                }
+                AddPointAtScreen(frame.ScreenPosition);
             }
 
             if (frame.ReleasedThisFrame)
             {
-                EndStroke();
+                FinishStroke(true);
             }
         }
 
         private void OnDisable()
         {
-            EndStroke();
+            FinishStroke(false);
+        }
+
+        public bool BeginStrokeAtScreen(Vector2 screenPosition)
+        {
+            if (!IsScreenPositionAllowed(screenPosition) ||
+                !TryScreenToCapturePoint(screenPosition, out Vector2 capturePoint))
+            {
+                return false;
+            }
+
+            return BeginStrokeAtWorld(capturePoint);
+        }
+
+        public void AddPointAtScreen(Vector2 screenPosition)
+        {
+            if (activeStroke == null ||
+                !TryScreenToCapturePoint(screenPosition, out Vector2 capturePoint))
+            {
+                return;
+            }
+
+            AddPointAtWorld(capturePoint);
         }
 
         public bool BeginStrokeAtWorld(Vector2 worldPoint)
         {
-            EndStroke();
+            FinishStroke(false);
 
-            if (drawingArea == null || !drawingArea.OverlapPoint(worldPoint))
+            if (!captureAnywhereOnScreen &&
+                (drawingArea == null || !drawingArea.OverlapPoint(worldPoint)))
             {
                 return false;
             }
@@ -91,34 +121,66 @@ namespace Wizardoodles.Drawing
             GameObject strokeObject = new GameObject($"Stroke_{strokes.Count + 1:00}");
             strokeObject.transform.SetParent(strokesRoot != null ? strokesRoot : transform, false);
 
-            strokeObject.AddComponent<LineRenderer>();
             DrawingStroke stroke = strokeObject.AddComponent<DrawingStroke>();
-            stroke.Initialize(strokeMaterial, strokeColor, strokeWidth, minimumPointDistance);
-            stroke.AddPoint(new Vector3(worldPoint.x, worldPoint.y, -0.2f));
+            stroke.Initialize(
+                strokeMaterial,
+                strokeColor,
+                strokeWidth,
+                minimumPointDistance,
+                previewRenderer == null);
+            stroke.AddPoint(worldPoint);
 
             activeStroke = stroke;
             strokes.Add(stroke);
+            RefreshPreview();
             return true;
         }
 
         public void AddPointAtWorld(Vector2 worldPoint)
         {
-            if (activeStroke == null || drawingArea == null || !drawingArea.OverlapPoint(worldPoint))
+            if (activeStroke == null)
             {
                 return;
             }
 
-            activeStroke.AddPoint(new Vector3(worldPoint.x, worldPoint.y, -0.2f));
+            if (!captureAnywhereOnScreen &&
+                (drawingArea == null || !drawingArea.OverlapPoint(worldPoint)))
+            {
+                return;
+            }
+
+            if (activeStroke.AddPoint(worldPoint))
+            {
+                RefreshPreview();
+            }
         }
 
         public void EndStroke()
         {
+            FinishStroke(true);
+        }
+
+        public void CancelActiveStroke()
+        {
+            if (activeStroke == null)
+            {
+                return;
+            }
+
+            DrawingStroke cancelledStroke = activeStroke;
             activeStroke = null;
+            strokes.Remove(cancelledStroke);
+            if (cancelledStroke != null)
+            {
+                Destroy(cancelledStroke.gameObject);
+            }
+
+            previewRenderer?.Clear();
         }
 
         public void ClearDrawing()
         {
-            EndStroke();
+            FinishStroke(false);
 
             foreach (DrawingStroke stroke in strokes)
             {
@@ -129,11 +191,58 @@ namespace Wizardoodles.Drawing
             }
 
             strokes.Clear();
+            previewRenderer?.Clear();
+        }
+
+        public bool IsScreenPositionAllowed(Vector2 screenPosition)
+        {
+            if (screenPosition.x < 0f || screenPosition.y < 0f ||
+                screenPosition.x > Screen.width || screenPosition.y > Screen.height)
+            {
+                return false;
+            }
+
+            if (!captureAnywhereOnScreen)
+            {
+                return true;
+            }
+
+            foreach (RectTransform blockedRegion in blockedUiRegions)
+            {
+                if (blockedRegion != null && blockedRegion.gameObject.activeInHierarchy &&
+                    RectTransformUtility.RectangleContainsScreenPoint(blockedRegion, screenPosition))
+                {
+                    return false;
+                }
+            }
+
+            EventSystem eventSystem = EventSystem.current;
+            if (eventSystem == null)
+            {
+                return true;
+            }
+
+            PointerEventData pointerEvent = new PointerEventData(eventSystem)
+            {
+                position = screenPosition
+            };
+            uiRaycastResults.Clear();
+            eventSystem.RaycastAll(pointerEvent, uiRaycastResults);
+            foreach (RaycastResult result in uiRaycastResults)
+            {
+                Selectable selectable = result.gameObject.GetComponentInParent<Selectable>();
+                if (selectable != null && selectable.gameObject.activeInHierarchy)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         /// <summary>
-        /// Returns a snapshot of sampled points while preserving stroke boundaries and order.
-        /// Input devices remain responsible only for supplying pointer frames.
+        /// Returns the original captured points. Preview translation and scaling never
+        /// alter this data, so rune recognition remains independent of screen position.
         /// </summary>
         public IReadOnlyList<IReadOnlyList<Vector2>> CaptureStrokePoints()
         {
@@ -159,19 +268,39 @@ namespace Wizardoodles.Drawing
             return snapshot;
         }
 
-        private bool TryScreenToDrawingPoint(Vector2 screenPosition, out Vector3 worldPoint)
+        private void FinishStroke(bool notifyCompletion)
         {
-            if (drawingCamera == null || drawingArea == null)
+            bool hadActiveStroke = activeStroke != null;
+            activeStroke = null;
+            if (notifyCompletion && hadActiveStroke)
             {
-                worldPoint = default;
+                StrokeCompleted?.Invoke();
+            }
+        }
+
+        private bool TryScreenToCapturePoint(Vector2 screenPosition, out Vector2 capturePoint)
+        {
+            if (drawingCamera == null)
+            {
+                capturePoint = default;
                 return false;
             }
 
             float distanceFromCamera = Mathf.Abs(drawingCamera.transform.position.z);
-            worldPoint = drawingCamera.ScreenToWorldPoint(
+            Vector3 worldPoint = drawingCamera.ScreenToWorldPoint(
                 new Vector3(screenPosition.x, screenPosition.y, distanceFromCamera));
-            worldPoint.z = -0.2f;
-            return drawingArea.OverlapPoint(worldPoint);
+            capturePoint = new Vector2(worldPoint.x, worldPoint.y);
+
+            return captureAnywhereOnScreen ||
+                (drawingArea != null && drawingArea.OverlapPoint(capturePoint));
+        }
+
+        private void RefreshPreview()
+        {
+            if (previewRenderer != null && activeStroke != null)
+            {
+                previewRenderer.RenderStroke(activeStroke.Points);
+            }
         }
     }
 }

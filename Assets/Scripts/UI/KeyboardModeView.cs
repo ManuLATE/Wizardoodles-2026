@@ -19,10 +19,10 @@ namespace Wizardoodles.UI
         public string DisplayedLetter => letterText != null ? letterText.text : string.Empty;
         public string FeedbackMessage => feedbackText != null ? feedbackText.text : string.Empty;
 
-        public void ShowSpell(SpellDefinition spell)
+        public void ShowSpell(SpellDefinition spell, Key expectedKey)
         {
             spellNameText.text = spell.DisplayName;
-            letterText.text = spell.KeyboardKey.ToString().ToUpperInvariant();
+            letterText.text = expectedKey.ToString().ToUpperInvariant();
             letterText.color = spell.EffectColor;
             feedbackText.text = "Presiona la letra que aparece en pantalla";
             advanceHintText.text = "";
@@ -32,20 +32,22 @@ namespace Wizardoodles.UI
         public void ShowIncorrect(Key pressedKey)
         {
             feedbackText.text = $"¡Casi! Presionaste {pressedKey}. Inténtalo otra vez.";
-            advanceHintText.text = "Puedes volver a intentarlo ahora";
+            advanceHintText.text = "No pierdes vida; aún tienes tiempo";
             feedbackPanel.color = FailureColor;
         }
 
         public void ShowSuccess(SpellDefinition spell)
         {
             feedbackText.text = $"¡Correcto! Activaste {spell.DisplayName}.";
-            advanceHintText.text = "Pulsa ESPACIO o ENTER para el siguiente hechizo";
+            advanceHintText.text = "Nuevo objetivo: el tiempo volvió a empezar";
             feedbackPanel.color = SuccessColor;
         }
 
-        public void ShowAdvanceRequired()
+        public void ShowTimeout()
         {
-            advanceHintText.text = "Pulsa ESPACIO o ENTER para continuar";
+            feedbackText.text = "Se acabó el tiempo. Intenta el mismo objetivo otra vez.";
+            advanceHintText.text = "El reloj se reinició";
+            feedbackPanel.color = FailureColor;
         }
     }
 }

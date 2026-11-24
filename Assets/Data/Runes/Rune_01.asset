@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Runa 1
   referenceSprite: {fileID: -4449051870736263240, guid: 3574d8496e4387c40b9ebf9640d2bc8f, type: 3}
   effectSpell: {fileID: 11400000, guid: fba2e57b5b989b942aaa2c8eb83be95d, type: 2}
-  acceptanceThreshold: 0.76
+  acceptanceThreshold: 0.68
   requiresManualCalibration: 1
   templateNotes: 'Recorrido provisional: el PNG no revela el orden en sus cruces.'
   referenceStrokes:

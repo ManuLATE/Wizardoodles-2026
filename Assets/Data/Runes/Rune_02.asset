@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Runa 2
   referenceSprite: {fileID: 5033764029133015571, guid: 0e3eb4e6707a5ee48a22ef12ec4a4441, type: 3}
   effectSpell: {fileID: 11400000, guid: ad92b58b5fc1ddd42a62e7aaf8172529, type: 2}
-  acceptanceThreshold: 0.74
+  acceptanceThreshold: 0.67
   requiresManualCalibration: 0
   templateNotes: Espiral doble trazada de izquierda a derecha; validar con dibujos infantiles.
   referenceStrokes:

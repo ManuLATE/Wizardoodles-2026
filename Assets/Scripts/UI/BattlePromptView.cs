@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Wizardoodles.Core;
 using Wizardoodles.Runes;
 using Wizardoodles.Spells;
@@ -81,17 +82,18 @@ namespace Wizardoodles.UI
             promptRoot?.SetActive(false);
         }
 
-        private void HandleSpellChanged(SpellDefinition spell)
+        public void ShowKeyboardTarget(Key expectedKey, SpellDefinition spell)
         {
-            if (!hasMode || spell == null || mode != InteractionMode.Keyboard)
+            if (!hasMode || mode != InteractionMode.Keyboard || spell == null)
             {
                 return;
             }
 
+            promptRoot?.SetActive(true);
             if (letterText != null)
             {
                 letterText.gameObject.SetActive(true);
-                letterText.text = spell.KeyboardKey.ToString().ToUpperInvariant();
+                letterText.text = expectedKey.ToString().ToUpperInvariant();
                 letterText.color = letterColor;
             }
 
@@ -112,6 +114,16 @@ namespace Wizardoodles.UI
             {
                 spellNameText.text = spell.DisplayName;
             }
+        }
+
+        private void HandleSpellChanged(SpellDefinition spell)
+        {
+            if (!hasMode || spell == null || mode != InteractionMode.Keyboard)
+            {
+                return;
+            }
+
+            ShowKeyboardTarget(spell.KeyboardKey, spell);
         }
 
         private void HandleRuneChanged(RuneDefinition rune)

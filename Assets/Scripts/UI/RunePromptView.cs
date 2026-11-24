@@ -24,10 +24,10 @@ namespace Wizardoodles.UI
         public void ShowRune(RuneDefinition rune)
         {
             spellNameText.text = rune.DisplayName;
-            feedbackText.text = "Reproduce la runa en el área de dibujo";
+            feedbackText.text = "Dibuja la runa de un solo trazo";
             validationNoticeText.text =
-                "Reconocimiento geométrico con umbral provisional sujeto a calibración";
-            checkButtonText.text = "Comprobar";
+                "Se evaluará automáticamente al levantar el lápiz o soltar el ratón";
+            checkButtonText.text = "";
             feedbackPanel.color = NeutralColor;
             ShowingRecognitionSuccess = false;
             RenderRune(rune);
@@ -36,8 +36,9 @@ namespace Wizardoodles.UI
         public void ShowRejected(string message)
         {
             feedbackText.text = message;
-            validationNoticeText.text = "Puedes corregir el dibujo o limpiarlo y volver a intentar";
-            checkButtonText.text = "Comprobar";
+            validationNoticeText.text =
+                "El trazo se limpió. Puedes intentarlo otra vez sin perder vida";
+            checkButtonText.text = "";
             feedbackPanel.color = FailureColor;
             ShowingRecognitionSuccess = false;
         }
@@ -48,8 +49,8 @@ namespace Wizardoodles.UI
                 ? rune.EffectSpell.DisplayName
                 : rune.DisplayName;
             feedbackText.text = $"¡Hechizo activado: {spellName}!";
-            validationNoticeText.text = detail;
-            checkButtonText.text = "Siguiente runa";
+            validationNoticeText.text = "Nueva runa preparada y reloj reiniciado";
+            checkButtonText.text = "";
             feedbackPanel.color = SuccessColor;
             ShowingRecognitionSuccess = true;
         }
@@ -57,9 +58,17 @@ namespace Wizardoodles.UI
         public void ShowCleared()
         {
             feedbackText.text = "Área limpia. Dibuja la runa cuando estés listo.";
-            validationNoticeText.text =
-                "Reconocimiento geométrico con umbral provisional sujeto a calibración";
+            validationNoticeText.text = "El temporizador continúa mientras dibujas";
             feedbackPanel.color = NeutralColor;
+            ShowingRecognitionSuccess = false;
+        }
+
+        public void ShowTimeout()
+        {
+            feedbackText.text = "Se acabó el tiempo. Intenta la misma runa otra vez.";
+            validationNoticeText.text = "El área se limpió y el reloj volvió a empezar";
+            checkButtonText.text = "";
+            feedbackPanel.color = FailureColor;
             ShowingRecognitionSuccess = false;
         }
 

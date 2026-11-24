@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using Wizardoodles.Core;
 
@@ -21,6 +22,8 @@ namespace Wizardoodles.UI
             {
                 creditsPanel.SetActive(false);
             }
+
+            SetMainButtonsInteractable(true);
         }
 
         private void OnEnable()
@@ -49,7 +52,9 @@ namespace Wizardoodles.UI
         {
             if (creditsPanel != null)
             {
+                SetMainButtonsInteractable(false);
                 creditsPanel.SetActive(true);
+                closeCreditsButton?.Select();
             }
         }
 
@@ -58,6 +63,31 @@ namespace Wizardoodles.UI
             if (creditsPanel != null)
             {
                 creditsPanel.SetActive(false);
+                SetMainButtonsInteractable(true);
+                creditsButton?.Select();
+            }
+        }
+
+        private void SetMainButtonsInteractable(bool interactable)
+        {
+            if (modeButton != null)
+            {
+                modeButton.interactable = interactable;
+            }
+
+            if (creditsButton != null)
+            {
+                creditsButton.interactable = interactable;
+            }
+
+            if (exitButton != null)
+            {
+                exitButton.interactable = interactable;
+            }
+
+            if (!interactable && EventSystem.current != null)
+            {
+                EventSystem.current.SetSelectedGameObject(null);
             }
         }
 

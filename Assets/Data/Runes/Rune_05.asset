@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Runa 5
   referenceSprite: {fileID: 7315757390348462172, guid: e8fba2258a5a9a645bf0dc6e77c9bdf6, type: 3}
   effectSpell: {fileID: 11400000, guid: ad92b58b5fc1ddd42a62e7aaf8172529, type: 2}
-  acceptanceThreshold: 0.8
+  acceptanceThreshold: 0.69
   requiresManualCalibration: 0
   templateNotes: Onda cuadrada continua; validar tolerancia con pruebas piloto.
   referenceStrokes:

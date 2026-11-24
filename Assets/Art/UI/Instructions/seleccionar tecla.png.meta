@@ -1,0 +1,1094 @@
+fileFormatVersion: 2
+guid: a1d67e43902c5804580f8add0935ec20
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2622231896234034626
+    second: seleccionar tecla_0
+  - first:
+      213: 5081131353257855514
+    second: seleccionar tecla_1
+  - first:
+      213: 8359560059893685907
+    second: seleccionar tecla_2
+  - first:
+      213: 8789235744860054203
+    second: seleccionar tecla_3
+  - first:
+      213: -3803867067449274092
+    second: seleccionar tecla_4
+  - first:
+      213: -5903984019044148611
+    second: seleccionar tecla_5
+  - first:
+      213: -7709465505752333520
+    second: seleccionar tecla_6
+  - first:
+      213: 8058965732976693598
+    second: seleccionar tecla_7
+  - first:
+      213: -3595315407204354933
+    second: seleccionar tecla_8
+  - first:
+      213: 7653811997151221376
+    second: seleccionar tecla_9
+  - first:
+      213: -726381900067582317
+    second: seleccionar tecla_10
+  - first:
+      213: 6998843507405273394
+    second: seleccionar tecla_11
+  - first:
+      213: -8764361660219818337
+    second: seleccionar tecla_12
+  - first:
+      213: -8239532294696490787
+    second: seleccionar tecla_13
+  - first:
+      213: -1790547257485477623
+    second: seleccionar tecla_14
+  - first:
+      213: 2941545342783352845
+    second: seleccionar tecla_15
+  - first:
+      213: 2984147649168124011
+    second: seleccionar tecla_16
+  - first:
+      213: 3372962265240925498
+    second: seleccionar tecla_17
+  - first:
+      213: 6451148671825052109
+    second: seleccionar tecla_18
+  - first:
+      213: -3642174167155217488
+    second: seleccionar tecla_19
+  - first:
+      213: 8136244354060850619
+    second: seleccionar tecla_20
+  - first:
+      213: -8883069183479995573
+    second: seleccionar tecla_21
+  - first:
+      213: -8016238429016359672
+    second: seleccionar tecla_22
+  - first:
+      213: 369681940625852474
+    second: seleccionar tecla_23
+  - first:
+      213: 1877123214248831648
+    second: seleccionar tecla_24
+  - first:
+      213: -6976665444822210401
+    second: seleccionar tecla_25
+  - first:
+      213: 3781748715650704295
+    second: seleccionar tecla_26
+  - first:
+      213: -8665949224031963692
+    second: seleccionar tecla_27
+  - first:
+      213: 593076359506697886
+    second: seleccionar tecla_28
+  - first:
+      213: 9190295180966286263
+    second: seleccionar tecla_29
+  - first:
+      213: -5196753359013375694
+    second: seleccionar tecla_30
+  - first:
+      213: 2527233530210524555
+    second: seleccionar tecla_31
+  - first:
+      213: -5720768395500227888
+    second: seleccionar tecla_32
+  - first:
+      213: -6044810086501428310
+    second: seleccionar tecla_33
+  - first:
+      213: -8673006640990614817
+    second: seleccionar tecla_34
+  - first:
+      213: -5785769109647479672
+    second: seleccionar tecla_35
+  - first:
+      213: 6965749643638146466
+    second: seleccionar tecla_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: seleccionar tecla_0
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 283
+        width: 708
+        height: 499
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c58ab5340a046420800000000000000
+      internalID: 2622231896234034626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_1
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 747
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1ac8087b0ec38640800000000000000
+      internalID: 5081131353257855514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_2
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 741
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39e9188659f130470800000000000000
+      internalID: 8359560059893685907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_3
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 747
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb2ac83b753a9f970800000000000000
+      internalID: 8789235744860054203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_4
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 728
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41111ef4e03f53bc0800000000000000
+      internalID: -3803867067449274092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_5
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 729
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a5a49b0d5d01ea0800000000000000
+      internalID: -5903984019044148611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_6
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 715
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033418118f9720590800000000000000
+      internalID: -7709465505752333520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_7
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 714
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e511f1bc2a237df60800000000000000
+      internalID: 8058965732976693598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_8
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 347
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b84781a9fafda1ec0800000000000000
+      internalID: -3595315407204354933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_9
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 345
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08652d3b57dc73a60800000000000000
+      internalID: 7653811997151221376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_10
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 339
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39ec23ba28f5be5f0800000000000000
+      internalID: -726381900067582317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_11
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 337
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 239b079a613e02160800000000000000
+      internalID: 6998843507405273394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_12
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 344
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9e7b8f618bbe5680800000000000000
+      internalID: -8764361660219818337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_13
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 340
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd8a14b680d47ad80800000000000000
+      internalID: -8239532294696490787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_14
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 340
+        width: 23
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 909370c81c2b627e0800000000000000
+      internalID: -1790547257485477623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_15
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 345
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d007e4f77e772d820800000000000000
+      internalID: 2941545342783352845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_16
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 331
+        width: 14
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b68abf9e972d96920800000000000000
+      internalID: 2984147649168124011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_17
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 345
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a357b7c3f4b2fce20800000000000000
+      internalID: 3372962265240925498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_18
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 324
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc18d519985178950800000000000000
+      internalID: 6451148671825052109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_19
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 337
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bbeb9c54e5647dc0800000000000000
+      internalID: -3642174167155217488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_20
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 338
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb51391e12fb9e070800000000000000
+      internalID: 8136244354060850619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_21
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 339
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b43a47364aff8b480800000000000000
+      internalID: -8883069183479995573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_22
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 331
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80df4a3ee9990c090800000000000000
+      internalID: -8016238429016359672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_23
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 330
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3881ee24cf512500800000000000000
+      internalID: 369681940625852474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_24
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 315
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aae0f03e91ec0a10800000000000000
+      internalID: 1877123214248831648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_25
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 319
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9821acedb7ed2f90800000000000000
+      internalID: -6976665444822210401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_26
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 326
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a3662a9b687b7430800000000000000
+      internalID: 3781748715650704295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_27
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 324
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d5b00c481d5cb780800000000000000
+      internalID: -8665949224031963692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_28
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 329
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e14158ec70b3800800000000000000
+      internalID: 593076359506697886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_29
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 328
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b3da7a56cc7a8f70800000000000000
+      internalID: 9190295180966286263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_30
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 324
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23190b28a5c61e7b0800000000000000
+      internalID: -5196753359013375694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_31
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 326
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8d97a08189821320800000000000000
+      internalID: 2527233530210524555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_32
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 315
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d27de7447fbb90b0800000000000000
+      internalID: -5720768395500227888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_33
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 317
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa3526bc0458c1ca0800000000000000
+      internalID: -6044810086501428310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_34
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 322
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fda862d596a43a780800000000000000
+      internalID: -8673006640990614817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_35
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 319
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ca80b26a1d4bfa0800000000000000
+      internalID: -5785769109647479672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: seleccionar tecla_36
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 307
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a50b5f05605ba060800000000000000
+      internalID: 6965749643638146466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      seleccionar tecla_0: 2622231896234034626
+      seleccionar tecla_1: 5081131353257855514
+      seleccionar tecla_10: -726381900067582317
+      seleccionar tecla_11: 6998843507405273394
+      seleccionar tecla_12: -8764361660219818337
+      seleccionar tecla_13: -8239532294696490787
+      seleccionar tecla_14: -1790547257485477623
+      seleccionar tecla_15: 2941545342783352845
+      seleccionar tecla_16: 2984147649168124011
+      seleccionar tecla_17: 3372962265240925498
+      seleccionar tecla_18: 6451148671825052109
+      seleccionar tecla_19: -3642174167155217488
+      seleccionar tecla_2: 8359560059893685907
+      seleccionar tecla_20: 8136244354060850619
+      seleccionar tecla_21: -8883069183479995573
+      seleccionar tecla_22: -8016238429016359672
+      seleccionar tecla_23: 369681940625852474
+      seleccionar tecla_24: 1877123214248831648
+      seleccionar tecla_25: -6976665444822210401
+      seleccionar tecla_26: 3781748715650704295
+      seleccionar tecla_27: -8665949224031963692
+      seleccionar tecla_28: 593076359506697886
+      seleccionar tecla_29: 9190295180966286263
+      seleccionar tecla_3: 8789235744860054203
+      seleccionar tecla_30: -5196753359013375694
+      seleccionar tecla_31: 2527233530210524555
+      seleccionar tecla_32: -5720768395500227888
+      seleccionar tecla_33: -6044810086501428310
+      seleccionar tecla_34: -8673006640990614817
+      seleccionar tecla_35: -5785769109647479672
+      seleccionar tecla_36: 6965749643638146466
+      seleccionar tecla_4: -3803867067449274092
+      seleccionar tecla_5: -5903984019044148611
+      seleccionar tecla_6: -7709465505752333520
+      seleccionar tecla_7: 8058965732976693598
+      seleccionar tecla_8: -3595315407204354933
+      seleccionar tecla_9: 7653811997151221376
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

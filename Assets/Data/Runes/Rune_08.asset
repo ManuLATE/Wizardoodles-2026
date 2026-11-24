@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Runa 8
   referenceSprite: {fileID: -1922118433536388417, guid: c8f71a76f0e747d4d8816df648e3bb14, type: 3}
   effectSpell: {fileID: 11400000, guid: ad92b58b5fc1ddd42a62e7aaf8172529, type: 2}
-  acceptanceThreshold: 0.75
+  acceptanceThreshold: 0.65
   requiresManualCalibration: 0
   templateNotes: Espiral superior a inferior en forma de S; validar con pruebas piloto.
   referenceStrokes:

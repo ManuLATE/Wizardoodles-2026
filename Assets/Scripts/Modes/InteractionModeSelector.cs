@@ -20,6 +20,7 @@ namespace Wizardoodles.Modes
         [SerializeField] private PenModeController penController;
         [SerializeField] private BattlePromptView battlePromptView;
         [SerializeField] private BattleSceneController battleSceneController;
+        [SerializeField] private CombatInstructionController instructionController;
 
         [Header("Selection UI")]
         [SerializeField] private UnityEngine.UI.Button keyboardButton;
@@ -83,9 +84,9 @@ namespace Wizardoodles.Modes
 
             selectionPanel.SetActive(false);
             keyboardContent.SetActive(keyboardSelected);
-            keyboardModeRoot.SetActive(keyboardSelected);
+            keyboardModeRoot.SetActive(false);
             penContent.SetActive(!keyboardSelected);
-            penModeRoot.SetActive(!keyboardSelected);
+            penModeRoot.SetActive(false);
             battlePromptView?.SetMode(mode);
             battleSceneController?.SetMode(mode);
 
@@ -94,13 +95,42 @@ namespace Wizardoodles.Modes
                 titleText.text = "Wizardoodles · Modalidad Teclado";
                 subtitleText.text = "Presiona la letra correcta para activar el hechizo";
                 modeBadgeText.text = "TECLADO";
-                keyboardController.BeginMode();
             }
             else
             {
                 titleText.text = "Wizardoodles · Modalidad Lápiz";
                 subtitleText.text = "Observa la runa y dibújala con el puntero";
                 modeBadgeText.text = "LÁPIZ";
+            }
+
+            ClearUiSelection();
+            if (instructionController != null)
+            {
+                instructionController.Show(mode, ContinueSelectedMode);
+            }
+            else
+            {
+                ContinueSelectedMode();
+            }
+        }
+
+        private void ContinueSelectedMode()
+        {
+            if (!HasSelection)
+            {
+                return;
+            }
+
+            bool keyboardSelected = SelectedMode == InteractionMode.Keyboard;
+            keyboardModeRoot.SetActive(keyboardSelected);
+            penModeRoot.SetActive(!keyboardSelected);
+
+            if (keyboardSelected)
+            {
+                keyboardController.BeginMode();
+            }
+            else
+            {
                 penController.BeginMode();
             }
 
@@ -115,6 +145,7 @@ namespace Wizardoodles.Modes
             penContent.SetActive(false);
             keyboardModeRoot.SetActive(false);
             penModeRoot.SetActive(false);
+            instructionController?.HideImmediately();
             battlePromptView?.HidePrompt();
             titleText.text = "Wizardoodles";
             subtitleText.text = "Elige cómo quieres activar los hechizos";

@@ -1,0 +1,1094 @@
+fileFormatVersion: 2
+guid: 4b14ecc649c20f140b65505c933a5054
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6450807993469423793
+    second: dibujar runa_0
+  - first:
+      213: 4599417546976102424
+    second: dibujar runa_1
+  - first:
+      213: -4457246812269779703
+    second: dibujar runa_2
+  - first:
+      213: 4253884201927042963
+    second: dibujar runa_3
+  - first:
+      213: -2496842812364854474
+    second: dibujar runa_4
+  - first:
+      213: -8432169948688632449
+    second: dibujar runa_5
+  - first:
+      213: -3169966097175375030
+    second: dibujar runa_6
+  - first:
+      213: -5159694075973751304
+    second: dibujar runa_7
+  - first:
+      213: -1324601198427562471
+    second: dibujar runa_8
+  - first:
+      213: 123102611535084296
+    second: dibujar runa_9
+  - first:
+      213: 2061960235880244182
+    second: dibujar runa_10
+  - first:
+      213: -929426893686365575
+    second: dibujar runa_11
+  - first:
+      213: -312766241759358885
+    second: dibujar runa_12
+  - first:
+      213: -8721636249539985790
+    second: dibujar runa_13
+  - first:
+      213: -5824944512307012760
+    second: dibujar runa_14
+  - first:
+      213: 8503677484703794073
+    second: dibujar runa_15
+  - first:
+      213: -141808942066020129
+    second: dibujar runa_16
+  - first:
+      213: -2585744539059864303
+    second: dibujar runa_17
+  - first:
+      213: -1491706152742229755
+    second: dibujar runa_18
+  - first:
+      213: 2060094271433860257
+    second: dibujar runa_19
+  - first:
+      213: 3467590583716308952
+    second: dibujar runa_20
+  - first:
+      213: 2557301977791473040
+    second: dibujar runa_21
+  - first:
+      213: 1683207251234162926
+    second: dibujar runa_22
+  - first:
+      213: -5992381924807523354
+    second: dibujar runa_23
+  - first:
+      213: -27679447682808713
+    second: dibujar runa_24
+  - first:
+      213: -3386033818386052220
+    second: dibujar runa_25
+  - first:
+      213: 7218864248815306395
+    second: dibujar runa_26
+  - first:
+      213: 9148136580836057506
+    second: dibujar runa_27
+  - first:
+      213: -7237968183555132294
+    second: dibujar runa_28
+  - first:
+      213: -713501046027206299
+    second: dibujar runa_29
+  - first:
+      213: -4452844035397602147
+    second: dibujar runa_30
+  - first:
+      213: 2211252424198115440
+    second: dibujar runa_31
+  - first:
+      213: -4528816424159691638
+    second: dibujar runa_32
+  - first:
+      213: 3412607745267806209
+    second: dibujar runa_33
+  - first:
+      213: 7011119570127316213
+    second: dibujar runa_34
+  - first:
+      213: 2624661331095659849
+    second: dibujar runa_35
+  - first:
+      213: 7841465322916634284
+    second: dibujar runa_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dibujar runa_0
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 283
+        width: 708
+        height: 499
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f210bce402a76a0800000000000000
+      internalID: -6450807993469423793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_1
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 747
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8188535e3e964df30800000000000000
+      internalID: 4599417546976102424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_2
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 741
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 905ea66c3ada422c0800000000000000
+      internalID: -4457246812269779703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_3
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 747
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 397e183c425d80b30800000000000000
+      internalID: 4253884201927042963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_4
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 728
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63b6105e0be695dd0800000000000000
+      internalID: -2496842812364854474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_5
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 729
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f75b0b27b1aeafa80800000000000000
+      internalID: -8432169948688632449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_6
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 715
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4394db31a40204d0800000000000000
+      internalID: -3169966097175375030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_7
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 714
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fda5eb33951568b0800000000000000
+      internalID: -5159694075973751304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_8
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 347
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91e1ba26a321e9de0800000000000000
+      internalID: -1324601198427562471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_9
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 345
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80bb8774c2955b100800000000000000
+      internalID: 123102611535084296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_10
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 339
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d36f98e8ed8d9c10800000000000000
+      internalID: 2061960235880244182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_11
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 337
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 972212d1a230a13f0800000000000000
+      internalID: -929426893686365575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_12
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 344
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b50133e92c4d8abf0800000000000000
+      internalID: -312766241759358885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_13
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 340
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28ebffd4a0686f680800000000000000
+      internalID: -8721636249539985790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_14
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 340
+        width: 23
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86b5493f3d3a92fa0800000000000000
+      internalID: -5824944512307012760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_15
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 345
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 993c1403e91230670800000000000000
+      internalID: 8503677484703794073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_16
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 331
+        width: 14
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd05e2eb481380ef0800000000000000
+      internalID: -141808942066020129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_17
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 345
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11d3e65aa079d1cd0800000000000000
+      internalID: -2585744539059864303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_18
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 324
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 509e88058256c4be0800000000000000
+      internalID: -1491706152742229755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_19
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 337
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4e1a433dce69c10800000000000000
+      internalID: 2060094271433860257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_20
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 338
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d766e8834b5f1030800000000000000
+      internalID: 3467590583716308952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_21
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 339
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0952aa1899c5d7320800000000000000
+      internalID: 2557301977791473040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_22
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 331
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee88c25b314fb5710800000000000000
+      internalID: 1683207251234162926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_23
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 330
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e3406d6368c6dca0800000000000000
+      internalID: -5992381924807523354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_24
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 315
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 774894160b9ad9ff0800000000000000
+      internalID: -27679447682808713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_25
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 319
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48bc3a1ae246201d0800000000000000
+      internalID: -3386033818386052220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_26
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 326
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b96476089ce8e2460800000000000000
+      internalID: 7218864248815306395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_27
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 324
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a16d7950c5b4fe70800000000000000
+      internalID: 9148136580836057506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_28
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 329
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a74fd9319429d8b90800000000000000
+      internalID: -7237968183555132294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_29
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 328
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 561cda434922916f0800000000000000
+      internalID: -713501046027206299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_30
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 324
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d94b8e521f15432c0800000000000000
+      internalID: -4452844035397602147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_31
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 326
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 070dc053d52ffae10800000000000000
+      internalID: 2211252424198115440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_32
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 315
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8cb109f4796621c0800000000000000
+      internalID: -4528816424159691638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_33
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 317
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1003f6ed9a40c5f20800000000000000
+      internalID: 3412607745267806209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_34
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 322
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f46a3f3a108c4160800000000000000
+      internalID: 7011119570127316213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_35
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 319
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94529a7139bac6420800000000000000
+      internalID: 2624661331095659849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dibujar runa_36
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 307
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae5df25a2b72dc60800000000000000
+      internalID: 7841465322916634284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dibujar runa_0: -6450807993469423793
+      dibujar runa_1: 4599417546976102424
+      dibujar runa_10: 2061960235880244182
+      dibujar runa_11: -929426893686365575
+      dibujar runa_12: -312766241759358885
+      dibujar runa_13: -8721636249539985790
+      dibujar runa_14: -5824944512307012760
+      dibujar runa_15: 8503677484703794073
+      dibujar runa_16: -141808942066020129
+      dibujar runa_17: -2585744539059864303
+      dibujar runa_18: -1491706152742229755
+      dibujar runa_19: 2060094271433860257
+      dibujar runa_2: -4457246812269779703
+      dibujar runa_20: 3467590583716308952
+      dibujar runa_21: 2557301977791473040
+      dibujar runa_22: 1683207251234162926
+      dibujar runa_23: -5992381924807523354
+      dibujar runa_24: -27679447682808713
+      dibujar runa_25: -3386033818386052220
+      dibujar runa_26: 7218864248815306395
+      dibujar runa_27: 9148136580836057506
+      dibujar runa_28: -7237968183555132294
+      dibujar runa_29: -713501046027206299
+      dibujar runa_3: 4253884201927042963
+      dibujar runa_30: -4452844035397602147
+      dibujar runa_31: 2211252424198115440
+      dibujar runa_32: -4528816424159691638
+      dibujar runa_33: 3412607745267806209
+      dibujar runa_34: 7011119570127316213
+      dibujar runa_35: 2624661331095659849
+      dibujar runa_36: 7841465322916634284
+      dibujar runa_4: -2496842812364854474
+      dibujar runa_5: -8432169948688632449
+      dibujar runa_6: -3169966097175375030
+      dibujar runa_7: -5159694075973751304
+      dibujar runa_8: -1324601198427562471
+      dibujar runa_9: 123102611535084296
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

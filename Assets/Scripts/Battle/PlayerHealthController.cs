@@ -1,15 +1,14 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Wizardoodles.Core;
 using Wizardoodles.Modes;
-using Wizardoodles.Spells;
 
 namespace Wizardoodles.Battle
 {
     public sealed class PlayerHealthController : MonoBehaviour
     {
         [SerializeField, Min(1)] private int maximumLives = 3;
-        [SerializeField] private SpellOrchestrator spellOrchestrator;
         [SerializeField] private UnityEngine.UI.Image[] lifeFlasks;
 
         [Header("Defeat")]
@@ -26,6 +25,8 @@ namespace Wizardoodles.Battle
         public int DamageEventCount { get; private set; }
         public bool IsDefeated { get; private set; }
 
+        public event Action PlayerDefeated;
+
         private void Awake()
         {
             ResetHealth();
@@ -33,22 +34,12 @@ namespace Wizardoodles.Battle
 
         private void OnEnable()
         {
-            if (spellOrchestrator != null)
-            {
-                spellOrchestrator.AttemptResolved += HandleAttemptResolved;
-            }
-
             restartButton?.onClick.AddListener(RestartBattle);
             mainMenuButton?.onClick.AddListener(ReturnToMainMenu);
         }
 
         private void OnDisable()
         {
-            if (spellOrchestrator != null)
-            {
-                spellOrchestrator.AttemptResolved -= HandleAttemptResolved;
-            }
-
             restartButton?.onClick.RemoveListener(RestartBattle);
             mainMenuButton?.onClick.RemoveListener(ReturnToMainMenu);
         }
@@ -86,11 +77,11 @@ namespace Wizardoodles.Battle
             SceneManager.LoadScene("MainMenu");
         }
 
-        private void HandleAttemptResolved(SpellDefinition spell, bool success)
+        public bool LoseLifeFromTimeout()
         {
-            if (success || IsDefeated || CurrentLives <= 0)
+            if (IsDefeated || CurrentLives <= 0)
             {
-                return;
+                return false;
             }
 
             CurrentLives--;
@@ -101,6 +92,8 @@ namespace Wizardoodles.Battle
             {
                 EnterDefeatState();
             }
+
+            return true;
         }
 
         private void UpdateFlasks()
@@ -129,6 +122,8 @@ namespace Wizardoodles.Battle
             {
                 defeatPanel.SetActive(true);
             }
+
+            PlayerDefeated?.Invoke();
         }
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using Wizardoodles.Battle;
 using Wizardoodles.Core;
 using Wizardoodles.Drawing;
 using Wizardoodles.Runes;
@@ -13,27 +14,33 @@ namespace Wizardoodles.Modes
         [SerializeField] private RuneAttemptEvaluator runeEvaluator;
         [SerializeField] private SpellOrchestrator spellOrchestrator;
         [SerializeField] private RunePromptView view;
-        [SerializeField] private UnityEngine.UI.Button checkButton;
         [SerializeField] private UnityEngine.UI.Button clearButton;
+        [SerializeField] private TurnTimerController turnTimerController;
+        [SerializeField] private EnemyHealthController enemyHealthController;
 
         private bool hasBegun;
 
         public InteractionMode Mode => InteractionMode.Pen;
         public bool IsRunning => hasBegun && isActiveAndEnabled;
-        public bool WaitingForAdvance { get; private set; }
+        public bool WaitingForAdvance => false;
         public bool LastAttemptAccepted { get; private set; }
         public int SuccessCount { get; private set; }
 
         private void OnEnable()
         {
-            if (checkButton != null)
+            if (drawingController != null)
             {
-                checkButton.onClick.AddListener(CheckOrAdvance);
+                drawingController.StrokeCompleted += HandleStrokeCompleted;
             }
 
             if (clearButton != null)
             {
                 clearButton.onClick.AddListener(ClearDrawing);
+            }
+
+            if (turnTimerController != null)
+            {
+                turnTimerController.TurnExpired += HandleTurnExpired;
             }
         }
 
@@ -47,14 +54,20 @@ namespace Wizardoodles.Modes
 
         private void OnDisable()
         {
-            if (checkButton != null)
+            if (drawingController != null)
             {
-                checkButton.onClick.RemoveListener(CheckOrAdvance);
+                drawingController.StrokeCompleted -= HandleStrokeCompleted;
             }
 
             if (clearButton != null)
             {
                 clearButton.onClick.RemoveListener(ClearDrawing);
+            }
+
+            if (turnTimerController != null)
+            {
+                turnTimerController.TurnExpired -= HandleTurnExpired;
+                turnTimerController.StopTimer();
             }
 
             hasBegun = false;
@@ -68,30 +81,42 @@ namespace Wizardoodles.Modes
             }
 
             hasBegun = true;
-            WaitingForAdvance = false;
             LastAttemptAccepted = false;
             SuccessCount = 0;
             drawingController.ClearDrawing();
             spellOrchestrator.Initialize(InteractionMode.Pen);
             PresentCurrentSpell();
+            turnTimerController?.StartTurn();
         }
 
         public void CheckOrAdvance()
         {
-            if (!IsRunning)
+            EvaluateCurrentStroke();
+        }
+
+        private void HandleStrokeCompleted()
+        {
+            EvaluateCurrentStroke();
+        }
+
+        private void EvaluateCurrentStroke()
+        {
+            if (!IsRunning || drawingController == null ||
+                drawingController.StrokeCount == 0)
             {
                 return;
             }
 
-            if (WaitingForAdvance)
+            if (turnTimerController != null &&
+                !turnTimerController.TryPauseForEvaluation())
             {
-                AdvanceToNextSpell();
                 return;
             }
 
             RuneDefinition rune = spellOrchestrator.CurrentRune;
             if (rune == null || runeEvaluator == null)
             {
+                turnTimerController?.ResumeAfterEvaluation();
                 return;
             }
 
@@ -99,41 +124,49 @@ namespace Wizardoodles.Modes
             LastAttemptAccepted = result.Accepted;
             if (!spellOrchestrator.ResolveAttempt(result.Accepted))
             {
+                turnTimerController?.ResumeAfterEvaluation();
                 return;
             }
 
-            if (result.Accepted)
-            {
-                WaitingForAdvance = true;
-                SuccessCount++;
-                view.ShowRecognized(rune, result.Message);
-            }
-            else
+            if (!result.Accepted)
             {
                 view.ShowRejected(result.Message);
+                drawingController.ClearDrawing();
+                turnTimerController?.ResumeAfterEvaluation();
+                return;
             }
+
+            SuccessCount++;
+            drawingController.ClearDrawing();
+            if (enemyHealthController != null && enemyHealthController.IsDefeated)
+            {
+                view.ShowRecognized(rune, result.Message);
+                turnTimerController?.StopTimer();
+                return;
+            }
+
+            if (!spellOrchestrator.TryAdvance())
+            {
+                turnTimerController?.ResumeAfterEvaluation();
+                return;
+            }
+
+            PresentCurrentSpell();
+            view.ShowRecognized(rune, result.Message);
+            turnTimerController?.StartTurn();
         }
 
         public void ClearDrawing()
         {
             drawingController.ClearDrawing();
-            if (!WaitingForAdvance)
-            {
-                view.ShowCleared();
-            }
+            view.ShowCleared();
         }
 
-        private void AdvanceToNextSpell()
+        private void HandleTurnExpired()
         {
-            if (!spellOrchestrator.TryAdvance())
-            {
-                return;
-            }
-
-            WaitingForAdvance = false;
             LastAttemptAccepted = false;
             drawingController.ClearDrawing();
-            PresentCurrentSpell();
+            view.ShowTimeout();
         }
 
         private void PresentCurrentSpell()
